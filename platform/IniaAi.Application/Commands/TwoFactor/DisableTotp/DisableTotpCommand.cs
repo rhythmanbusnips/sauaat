@@ -1,0 +1,20 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+using ErrorOr;
+using IniaAi.Application.Common.Dispatching;
+
+namespace IniaAi.Application.Commands.TwoFactor.DisableTotp;
+
+/// <summary>
+/// Command to disable 2FA after verifying the provided code.
+/// </summary>
+/// <param name="OrganizationId">The organization ID.</param>
+/// <param name="UserId">The user ID.</param>
+/// <param name="Code">The 6-digit verification code from the authenticator app.</param>
+/// <param name="IpAddress">The IP address of the request.</param>
+/// <param name="UserAgent">The User-Agent of the request.</param>
+public record DisableTotpCommand(
+    string OrganizationId,
+    string UserId,
+    string Code,
+    string? IpAddress,
+    string? UserAgent) : IRequest<ErrorOr<Success>>;

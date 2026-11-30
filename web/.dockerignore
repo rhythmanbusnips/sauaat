@@ -1,0 +1,14 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+.env
+.env.*
+**/node_modules/
+.git
+.claude
+dist
+coverage
+docs
+*.md
+.github
+.husky
+.vscode
+Dockerfile

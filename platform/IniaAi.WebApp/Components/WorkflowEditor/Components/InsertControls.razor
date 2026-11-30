@@ -1,0 +1,78 @@
+<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1" Class="@Class">
+    @if (OnGoBack.HasDelegate)
+    {
+        <MudButton Variant="Variant.Text"
+                   Size="Size.Small"
+                   Color="Color.Primary"
+                   Class="editor-soft-button"
+                   StartIcon="@Icons.Material.Outlined.ArrowBack"
+                   OnClick="async () => await OnGoBack.InvokeAsync()">
+            Go Back
+        </MudButton>
+    }
+    <MudButton Variant="Variant.Text"
+               Size="Size.Small"
+               Color="Color.Primary"
+               Class="editor-soft-button"
+               StartIcon="@Icons.Material.Outlined.Add"
+               aria-label="@NameFor(Label)"
+               OnClick="async () => await OnInsert.InvokeAsync()">
+        @Label
+    </MudButton>
+    @if (OnInsertSeparator.HasDelegate)
+    {
+        <MudButton Variant="Variant.Text"
+                   Size="Size.Small"
+                   Color="Color.Primary"
+                   Class="editor-soft-button"
+                   StartIcon="@Icons.Material.Outlined.HorizontalRule"
+                   aria-label="@NameFor(ADD_SEPARATOR)"
+                   OnClick="async () => await OnInsertSeparator.InvokeAsync()">
+            @ADD_SEPARATOR
+        </MudButton>
+    }
+    @if (OnInsertFromLibrary.HasDelegate)
+    {
+        <MudButton Variant="Variant.Text"
+                   Size="Size.Small"
+                   Color="Color.Primary"
+                   Class="editor-soft-button"
+                   StartIcon="@Icons.Material.Outlined.LibraryBooks"
+                   aria-label="@NameFor(FROM_LIBRARY)"
+                   OnClick="async () => await OnInsertFromLibrary.InvokeAsync()">
+            @FROM_LIBRARY
+        </MudButton>
+    }
+</MudStack>
+
+@code {
+    private const string ADD_SEPARATOR = "Add Separator";
+    private const string FROM_LIBRARY = "From Library…";
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = default!;
+
+    /// <summary>Where the controls insert, such as "after Balance sheet"; it completes each control's accessible name.</summary>
+    [Parameter, EditorRequired]
+    public string Position { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public EventCallback OnInsert { get; set; }
+
+    [Parameter]
+    public EventCallback OnInsertSeparator { get; set; }
+
+    [Parameter]
+    public EventCallback OnInsertFromLibrary { get; set; }
+
+    [Parameter]
+    public EventCallback OnGoBack { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    private string NameFor(string label)
+    {
+        return $"{label} {Position}";
+    }
+}

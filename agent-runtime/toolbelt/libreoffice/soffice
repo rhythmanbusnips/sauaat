@@ -1,0 +1,19 @@
+#!/bin/sh
+# Inside a run the sandbox refuses the unix socket soffice opens for its single-instance pipe, so
+# lok.py takes a plain headless --convert-to through LibreOfficeKit, which opens none, and execs
+# soffice.real for every other invocation. Outside a run nothing below the first branch changes.
+if [ "${SANDBOX_RUNTIME:-}" = 1 ]; then
+  exec /opt/venv/bin/python3 -I /usr/local/lib/lok/lok.py soffice "$@"
+fi
+# A run executes as a uid with no passwd entry, and LibreOffice will not start for one without
+# an explicit profile directory (ADR 0139).
+for arg in "$@"; do
+  case "$arg" in
+    -env:UserInstallation=*) exec /usr/lib/libreoffice/program/soffice.real "$@" ;;
+  esac
+done
+# /tmp, never $TMPDIR: the sandbox /tmp is private to one Bash call and dies with it, while the
+# SDK points TMPDIR at the one directory that outlives the call. mktemp, never a predictable
+# name: outside a sandbox /tmp is shared, and another uid could own a name it can guess.
+profile=$(mktemp -d /tmp/libreoffice-profile-XXXXXXXX) || exit 1
+exec /usr/lib/libreoffice/program/soffice.real "-env:UserInstallation=file://$profile" "$@"

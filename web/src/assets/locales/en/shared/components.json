@@ -1,0 +1,233 @@
+{
+  "aiQueryBlock": {
+    "sections": {
+      "inputSettings": "Input Settings",
+      "prompts": "Prompts",
+      "modelSettings": "Model Settings"
+    },
+    "inputOptions": {
+      "useCaching": "Use Caching",
+      "useOverviews": "Use Page Overviews Instead of Full Text",
+      "includePageImages": "Include Page Images",
+      "processInBatches": "Process Pages in Batches",
+      "chunkingMode": "Chunking Mode",
+      "fixedPageCount": "Fixed Page Count",
+      "optimalByCharacters": "Optimal by Characters",
+      "pagesPerBatch": "Pages per Batch",
+      "maxCharacters": "Max Characters",
+      "preservePageOrder": "Preserve Page Order",
+      "stopTag": "Stop Tag"
+    },
+    "retrievedContent": {
+      "title": "Retrieved Document Content",
+      "description": "Content retrieved from documents based on filter rules."
+    },
+    "prompts": {
+      "systemPromptLabel": "System Prompt Template",
+      "systemPromptHint": "Sets the AI's behavior and context. Supports {'{{'}placeholder{'}}'} syntax.",
+      "systemPromptPlaceholder": "Enter system prompt template...",
+      "systemPromptAfterExecution": "System Prompt (After Execution)",
+      "systemPromptAfterExecutionHint": "Final system prompt sent to the model.",
+      "userPromptLabel": "User Prompt Template",
+      "userPromptHint": "Instructions for the AI. Use {'{{'}placeholder{'}}'} for dynamic values.",
+      "userPromptPlaceholder": "Enter user prompt template...",
+      "userPromptAfterExecution": "User Prompt (After Execution)",
+      "userPromptAfterExecutionHint": "Final user prompt sent to the model."
+    },
+    "modelSettings": {
+      "maxTokens": "Maximum Response Tokens",
+      "useAdvancedModel": "Use Advanced Model",
+      "enableThinking": "Use Thinking Mode",
+      "reasoningDepth": "Thinking Budget",
+      "overrideModel": "Override Model Selection",
+      "provider": "Provider",
+      "model": "Model",
+      "selectProvider": "Select provider",
+      "selectModel": "Select model"
+    },
+    "preview": {
+      "userPromptTemplate": "User Prompt Template:",
+      "systemPromptTemplate": "System Prompt Template:",
+      "detectedVariables": "Detected Variables:"
+    }
+  },
+  "reportCardActions": {
+    "menuAria": "Actions for {title}"
+  },
+  "multiSelect": {
+    "placeholder": "Search...",
+    "emptySearchText": "No results found.",
+    "nSelected": "{n} selected",
+    "clearAll": "Clear {n} selection | Clear {n} selections",
+    "moreResults": "{n} more — keep typing to narrow down"
+  },
+  "listFormField": {
+    "addItem": "Add to {list}",
+    "removeItem": "Remove item {n}"
+  },
+  "peerCompanySelect": {
+    "none": "No peers chosen",
+    "notAnalysed": "No financial analysis yet",
+    "loadFailed": "Couldn't load the list of @:{'terms.companies'}. Try again in a moment.",
+    "unreadable": "Its stored financials can't be read \u2014 run the analysis again",
+    "noUsablePeriods": "Its financial analysis has no dated periods to compare",
+    "unavailable": "Not available to compare against",
+    "figuresTo": "Figures to {date}",
+    "figuresToInCurrency": "Figures to {date} in {currency}",
+    "reportedAs": "Reported as \"{name}\""
+  },
+  "counterpartySelect": {
+    "addNew": "Add new @:{'terms.company'}",
+    "searchPrompt": "Type the @:{'terms.company'} name to check for existing matches...",
+    "createNoMatch": "Create \"{name}\" as new @:{'terms.company'}",
+    "createWithMatches": "None of these — Create \"{name}\"",
+    "noResults": "No @:{'terms.companies'} match \"{name}\"",
+    "dialog": {
+      "title": "Create new @:{'terms.company'}",
+      "description": "Add a new @:{'terms.company'} by providing a name, type and reference ID.",
+      "nameLabel": "Name",
+      "namePlaceholder": "@:{'terms.Company'} name",
+      "typeLabel": "@:{'terms.Company'} type",
+      "typePlaceholder": "Select type",
+      "submit": "Create",
+      "cancel": "Cancel"
+    },
+    "editDialog": {
+      "title": "Rename @:{'terms.company'}",
+      "description": "Update the display name of this @:{'terms.company'}.",
+      "nameLabel": "Name",
+      "submit": "Save",
+      "cancel": "Cancel"
+    },
+    "editAriaLabel": "Rename {name}",
+    "referenceId": {
+      "label": "Your Reference ID",
+      "labelEdit": "ID",
+      "placeholder": "e.g., BOEI-US-001",
+      "hint": "Use your organization's identifier for this entity — enables matching across your systems and exports.",
+      "validation": {
+        "minLength": "Reference ID must be at least 3 characters"
+      }
+    },
+    "success": "@:{'terms.Company'} \"{name}\" created successfully",
+    "error": "The @:{'terms.company'} could not be created. Try again in a moment.",
+    "editSuccess": "@:{'terms.Company'} renamed to \"{name}\"",
+    "editError": "The @:{'terms.company'} could not be renamed. Try again in a moment.",
+    "nameForbiddenCharacters": "Double quotes, backslashes, braces, backticks, pipes, and angle brackets are not allowed in names (apostrophes are fine)"
+  },
+  "fileControl": {
+    "uploading": "Uploading",
+    "uploadingFile": "Uploading {name}",
+    "classOf": "Document class of {name}",
+    "pages": "{n} page | {n} pages",
+    "pagesWithAttachments": "{n} page, {m} more in attachments | {n} pages, {m} more in attachments",
+    "removeFile": "Remove {name}",
+    "uploadFiles": "Upload files",
+    "dragOrBrowse": "Drag & drop files here, or",
+    "stepOneDragOrBrowse": "Step 1: Drag and drop your files here, or",
+    "stepTwoChooseClass": "Step 2: Select a document type for each file",
+    "chooseClass": "Select document type",
+    "browse": "browse",
+    "unsupportedDropped": "Skipped {names} — not a supported file type. | Skipped {names} — not supported file types.",
+    "supportedFiles": "Accepts {formats} files",
+    "tagPlaceholder": "Tags...",
+    "emptyClass": "N/A",
+    "retry": "Retry",
+    "dismiss": "Dismiss",
+    "generic": "Upload failed",
+    "refused": "This file was refused: its bytes are not a document the platform reads.",
+    "blockedBeforeServer": "The upload was blocked before it reached the server — usually by security software or a proxy on this device or network. Ask your IT team to allow uploads to this site.",
+    "passwordRequired": "This file is password-protected. Enter its password to upload an unlocked copy.",
+    "passwordIncorrect": "The password was incorrect. Enter the password again to upload an unlocked copy.",
+    "passwordUnsupported": "This file uses certificate- or DRM-based protection that cannot be removed. Ask the sender for an unprotected copy.",
+    "tooManyUploads": "Your organization has uploaded the most files allowed in an hour. You can upload more from {time} {day}.",
+    "copyDetails": "Copy details for IT",
+    "copied": "Copied",
+    "passwordPrompt": {
+      "title": "Unlock {name}",
+      "description": "{name} is password-protected. Enter its password to upload an unlocked copy.",
+      "consent": "The unlocked copy is stored and visible to everyone in your organization. The password is used once to unlock the file and is never stored.",
+      "passwordLabel": "Password",
+      "incorrect": "The password is incorrect. Try again, or skip this file.",
+      "unlock": "Unlock",
+      "skip": "Skip file"
+    }
+  },
+  "workflowElement": {
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit paragraph",
+      "editHeading": "Edit heading",
+      "copy": "Copy paragraph",
+      "terminal": "Run terminal",
+      "remove": "Remove paragraph",
+      "history": "History of {place}",
+      "historyUnnamed": "History of this paragraph"
+    },
+    "editor": {
+      "paragraph": "Paragraph text",
+      "heading": "Heading text"
+    },
+    "confidence": "Confidence {value}%",
+    "sources": "No sources | 1 source | {n} sources",
+    "saveFailed": "Your edit was not saved. Your text is still in the editor: save again.",
+    "removeFailed": "The paragraph was not removed. Remove it again."
+  },
+  "paragraphHistory": {
+    "title": "History of {place}",
+    "description": "Every accepted change, hand edit, undo and restore is kept. Restoring adds a new version, so nothing is lost.",
+    "version": "Version {number} · {note}",
+    "kind": {
+      "original": "Original text",
+      "earliest": "Earliest kept text",
+      "hand": "Edited by hand",
+      "accept": "Accepted from Inia",
+      "acceptFor": "Accepted from Inia, asked “{request}”",
+      "undo": "Inia's changes undone",
+      "restore": "Version {number} restored"
+    },
+    "current": "Current",
+    "restore": "Restore",
+    "restoreFor": "Restore version {number}",
+    "confirm": "Make version {number} the current text? It is added as a new version, so the text you have now stays in History.",
+    "confirmRestore": "Yes, restore version {number}",
+    "cancel": "Cancel",
+    "restored": "Version {number} is the current text again.",
+    "restoreFailed": "The version was not restored. Restore it again.",
+    "loading": "Loading the history.",
+    "loadFailed": "The history did not load. Close it and open History again."
+  },
+  "richTextToolbar": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "code": "Code",
+    "bulletList": "Bullet List",
+    "orderedList": "Ordered List",
+    "link": "Link",
+    "image": "Image",
+    "table": "Table",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "blockNameEditor": {
+    "placeholder": "Block name",
+    "validation": {
+      "duplicate": "Name already exists. Try \"{suggestion}\"",
+      "empty": "Name cannot be empty"
+    },
+    "tooltip": {
+      "save": "Save (Enter)",
+      "cancel": "Cancel (Esc)"
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "chart": {
+    "name": "Chart",
+    "saveAsImage": "Save as image"
+  }
+}

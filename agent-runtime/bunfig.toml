@@ -1,0 +1,4 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[test]
+coverageSkipTestFiles = true
+coverageThreshold = { line = 0.9, function = 0.8 }

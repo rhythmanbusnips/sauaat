@@ -1,0 +1,6 @@
+{
+  "title": "Explore Analysis",
+  "traceSource": "Explore",
+  "errorMissingInfo": "Cannot explore: missing workflow or element information",
+  "selectionQuestion": "Explain the analysis behind: \"{text}\""
+}

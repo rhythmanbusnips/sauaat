@@ -1,0 +1,90 @@
+@using Block = Domain.Entities.Workflows.Blocks.Block
+@using IniaAi.Core.Workflows.Strategies
+@using IniaAi.Domain.Core.Interfaces
+@using IniaAi.Domain.Entities.Workflows.Blocks
+@using IniaAi.Domain.Entities.Workflows.Blocks.Properties
+@using IniaAi.Domain.UserData.Interfaces
+@using IniaAi.WebApp.Components.WorkflowEditor.Common
+
+<MudStack>
+    <div class="editor-eyebrow mt-2 mb-2">Formula</div>
+
+    <MudGrid Spacing="2" Class="editor-twin-grid">
+        <MudItem xs="12" md="6">
+            <MudTextField Variant="Variant.Outlined"
+                          Label="Formula To Calculate"
+                          Class="editor-mono-field"
+                          Sizing="InputSizing.Auto"
+                          MaxLines="20"
+                          @bind-Value="@_props.FormulaTemplate" />
+        </MudItem>
+
+        @if (_props.ExecutionState is not null)
+        {
+            <MudItem xs="12" md="6">
+                <MudTextField Variant="Variant.Outlined"
+                              Label="Formula After Execution"
+                              Class="editor-mono-field editor-resolved"
+                              ReadOnly="true"
+                              Sizing="InputSizing.Auto"
+                              MaxLines="20"
+                              Value="@_props.ExecutionState.Formula" />
+            </MudItem>
+        }
+    </MudGrid>
+
+    <div class="mud-expansion-panels mt-4">
+        <DisclosurePanel Class="editor-subpanel" AccessibleName="@ActionName.For(AVAILABLE_FUNCTIONS, Block)">
+            <TitleContent>
+                <span class="editor-card-title">@AVAILABLE_FUNCTIONS</span>
+            </TitleContent>
+
+            <ChildContent>
+                <div class="mud-expansion-panels">
+                    @foreach (CalculateFormulaHelp.Section helpSection in CalculateFormulaHelp.Sections)
+                    {
+                        <DisclosurePanel Class="editor-subpanel" AccessibleName="@ActionName.For(helpSection.Title, Block)">
+                            <TitleContent>
+                                <MudText Typo="Typo.subtitle1" HtmlTag="span">@helpSection.Title</MudText>
+                            </TitleContent>
+
+                            <ChildContent>
+                                <MudText Typo="Typo.body2" Class="mb-3">@helpSection.Description</MudText>
+
+                                <MudStack Spacing="2">
+                                    @foreach (CalculateFormulaHelp.Example example in helpSection.Examples)
+                                    {
+                                        <MudStack Spacing="0">
+                                            <MudStack Row="true" AlignItems="AlignItems.Baseline" Spacing="2" Wrap="Wrap.Wrap">
+                                                <MudText Class="editor-mono-field">@example.Formula</MudText>
+                                                @if (example.ExpectedResult is not null)
+                                                {
+                                                    <MudText Typo="Typo.body2" Style="opacity: 0.6;">→</MudText>
+                                                    <MudText Class="editor-mono-field">@example.ExpectedResult</MudText>
+                                                }
+                                            </MudStack>
+                                            @if (example.Caption is not null)
+                                            {
+                                                <MudText Typo="Typo.caption" Style="opacity: 0.7;">@example.Caption</MudText>
+                                            }
+                                        </MudStack>
+                                    }
+                                </MudStack>
+                            </ChildContent>
+                        </DisclosurePanel>
+                    }
+                </div>
+            </ChildContent>
+        </DisclosurePanel>
+    </div>
+</MudStack>
+
+@code {
+    private const string AVAILABLE_FUNCTIONS = "Available functions";
+
+    private CalculateFormulaProperties _props => Block.Properties as CalculateFormulaProperties
+        ?? throw new InvalidOperationException("Block properties must be of type CalculateFormulaProperties");
+
+    [Parameter, EditorRequired]
+    public Block Block { get; set; } = default!;
+}

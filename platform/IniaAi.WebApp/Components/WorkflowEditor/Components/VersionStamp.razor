@@ -1,0 +1,116 @@
+@using System.Globalization
+@using IniaAi.WebApp.Components.WorkflowEditor.Common
+@implements IDisposable
+@inject AgeClock AgeClock
+
+@* Shared, theme-aware "who / when / version" byline used by the editor header chip, the
+   per-block last-changed strip, and the saved-versions list, so all three read identically. *@
+
+<span class="d-inline-flex align-center flex-wrap mud-text-secondary @Class" style="gap: 2px 8px; line-height: 1.5;">
+    <MudIcon Icon="@Icon" Color="Color.Inherit" Size="Size.Small" Style="font-size: 1.05rem;" />
+    @if (ShowsMoment && !_labelNamesTheMoment)
+    {
+        <MudText Typo="Typo.caption" Color="Color.Inherit" Class="ma-0">@_label.Text</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Inherit" Class="ma-0">
+            <time datetime="@MachineTime">@AgeWords.MomentOf(When)</time>
+        </MudText>
+    }
+    else
+    {
+        <MudText Typo="Typo.caption" Color="Color.Inherit" Class="ma-0">@_label.Before<time datetime="@MachineTime" title="@(ShowsMoment ? null : AgeWords.MomentOf(When))">@_label.When</time>@_label.After</MudText>
+    }
+    @if (HasCode)
+    {
+        <MudTooltip Text="Version fingerprint — the same content carries this code on every deployment.">
+            <MudChip T="string"
+                     Size="Size.Small"
+                     Variant="Variant.Outlined"
+                     Color="Color.Default"
+                     Class="ma-0 editor-mono-field"
+                     Style="height: 18px;">
+                @VersionCode
+            </MudChip>
+        </MudTooltip>
+    }
+</span>
+
+@code {
+    private const string MACHINE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'";
+
+    private Label _label = new(string.Empty, string.Empty, string.Empty);
+    private bool _labelNamesTheMoment;
+
+    [Parameter, EditorRequired]
+    public DateTime When { get; set; }
+
+    [Parameter]
+    public string? Author { get; set; }
+
+    [Parameter]
+    public string? VersionCode { get; set; }
+
+    [Parameter]
+    public string Verb { get; set; } = "Saved";
+
+    [Parameter]
+    public string Icon { get; set; } = Icons.Material.Outlined.Schedule;
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Shows the time of the save, for a list whose reader compares saves: beside the age, or in its
+    /// place once the age would read as a date.
+    /// </summary>
+    [Parameter]
+    public bool ShowsMoment { get; set; }
+
+    private string MachineTime => When.ToString(MACHINE_TIME_FORMAT, CultureInfo.InvariantCulture);
+
+    private bool HasAuthor => !string.IsNullOrWhiteSpace(Author);
+
+    private bool HasCode => !string.IsNullOrWhiteSpace(VersionCode);
+
+    private bool LabelNamesTheMoment => ShowsMoment && AgeWords.ReadsAsDate(When, AgeClock.NowUtc);
+
+    private Label LabelText => new(
+        string.IsNullOrEmpty(Verb) ? string.Empty : $"{Verb} ",
+        LabelNamesTheMoment ? AgeWords.MomentOf(When) : AgeWords.Of(When, AgeClock.NowUtc),
+        HasAuthor ? $" by {Author}" : string.Empty);
+
+    /// <summary>The byline around its age or time, such as "Saved " + "2 hours ago" + " by Ann".</summary>
+    private sealed record Label(string Before, string When, string After)
+    {
+        public string Text => $"{Before}{When}{After}";
+    }
+
+    protected override void OnInitialized()
+    {
+        AgeClock.MovedOn += ReadTheAgeAgain;
+    }
+
+    protected override void OnParametersSet()
+    {
+        _label = LabelText;
+        _labelNamesTheMoment = LabelNamesTheMoment;
+    }
+
+    private void ReadTheAgeAgain()
+    {
+        _ = InvokeAsync(() =>
+        {
+            Label label = LabelText;
+            if (label != _label)
+            {
+                _label = label;
+                _labelNamesTheMoment = LabelNamesTheMoment;
+                StateHasChanged();
+            }
+        });
+    }
+
+    public void Dispose()
+    {
+        AgeClock.MovedOn -= ReadTheAgeAgain;
+    }
+}

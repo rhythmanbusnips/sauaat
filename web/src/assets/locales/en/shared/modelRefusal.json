@@ -1,0 +1,6 @@
+{
+  "explanation": "The model refused at least one step of this run. A refused block has no output, so a section that uses it may be empty or missing. A refused page has no text, so blocks read it as an image. Nothing was retried on another model.",
+  "categoryReason": "(refusal category: {category})",
+  "writtenReason": "(it wrote a refusal in place of an answer)",
+  "badge": "Refused by the model"
+}

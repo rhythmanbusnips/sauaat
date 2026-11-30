@@ -1,0 +1,25 @@
+{
+  "title": "Profile",
+  "tabs": {
+    "details": "Details",
+    "password": "Password",
+    "security": "Security"
+  },
+  "resetPassword": {
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "submitLabel": "Submit",
+    "passwordRules": "At least {minLength} characters. A commonly used password is refused.",
+    "rules": {
+      "minLength": "Password must be at least {minLength} characters",
+      "tooCommon": "This password is one of the most commonly used. Choose a different one.",
+      "mismatch": "Passwords do not match",
+      "currentPasswordIncorrect": "The current password is incorrect"
+    }
+  },
+  "errors": {
+    "passwordUpdateFailed": "Unable to update password. Please try again."
+  },
+  "passwordUpdated": "Password updated. Sign in again with your new password."
+}
